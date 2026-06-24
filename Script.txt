@@ -1,0 +1,76 @@
+-- Скрипт для Delta Executor (Roblox)
+-- GUI с полноэкранной картинкой и текстом
+
+local CoreGui = game:GetService("CoreGui")
+local Players = game:GetService("Players")
+
+-- Создаём ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "FemboyGui"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+-- Parent для Delta (пробуем CoreGui, если не сработает - используем PlayerGui)
+local success = pcall(function()
+    ScreenGui.Parent = CoreGui
+end)
+
+if not success then
+    ScreenGui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+end
+
+-- Картинка на весь экран
+local ImageLabel = Instance.new("ImageLabel")
+ImageLabel.Name = "FullScreenImage"
+ImageLabel.Size = UDim2.new(1, 0, 1, 0) -- 100% ширины и высоты экрана
+ImageLabel.Position = UDim2.new(0, 0, 0, 0)
+ImageLabel.BackgroundTransparency = 1
+ImageLabel.ScaleType = Enum.ScaleType.Stretch -- Растягивает картинку на весь экран
+
+-- !!! ЗАМЕНИ ССЫЛКУ НИЖЕ !!!
+-- Загрузи картинку на Imgur и вставь прямую ссылку (заканчивается на .png или .jpg)
+-- Или используй rbxassetid://14205650077 если картинка загружена в Roblox
+ImageLabel.Image = "https://i.imgur.com/ЗДЕСЬ_ТВОЯ_ССЫЛКА.png"
+
+ImageLabel.Parent = ScreenGui
+
+-- Текст с обводкой
+local TextLabel = Instance.new("TextLabel")
+TextLabel.Name = "MainText"
+TextLabel.Size = UDim2.new(1, 0, 0, 120) -- На всю ширину, высота 120px
+TextLabel.Position = UDim2.new(0, 0, 0.5, -60) -- По центру экрана вертикально
+TextLabel.BackgroundTransparency = 1 -- Прозрачный фон
+
+-- Настройки текста
+TextLabel.Text = "ЛУЧШИЙ ФЕМБОЙ ТГК - @LEONID_FEMBOY"
+TextLabel.TextColor3 = Color3.fromRGB(255, 0, 0) -- Красный цвет текста
+TextLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0) -- Чёрная обводка
+TextLabel.TextStrokeTransparency = 0 -- 0 = обводка видна, 1 = обводка невидима
+TextLabel.TextScaled = true -- Автоматически подгоняет размер текста
+TextLabel.Font = Enum.Font.GothamBlack -- Жирный шрифт
+
+TextLabel.Parent = ScreenGui
+
+-- Кнопка закрытия (в правом верхнем углу)
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Name = "CloseButton"
+CloseBtn.Size = UDim2.new(0, 80, 0, 40)
+CloseBtn.Position = UDim2.new(1, -90, 0, 10)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.TextScaled = true
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Parent = ScreenGui
+
+-- Закруглённые углы для кнопки
+local UICorner = Instance.new("UICorner")
+UICorner.CornerRadius = UDim.new(0, 8)
+UICorner.Parent = CloseBtn
+
+-- Обработчик закрытия
+CloseBtn.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+print("Готово! Кнопка [X] в правом верхнем углу чтобы закрыть.")
